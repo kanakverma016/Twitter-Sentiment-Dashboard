@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Sentiment Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <div class="logo">
+            𝕏 Sense
+        </div>
+
+        <ul>
+            <li>Home</li>
+            <li>Sentiment Analyzer</li>
+            <li>Analytics</li>
+            <li>Dataset</li>
+            <li>ML Model</li>
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="header">
+
+            <h1>Twitter Sentiment Analysis Dashboard</h1>
+
+            <p>
+                AI Powered Sentiment Prediction using
+                NLTK + TF-IDF + Logistic Regression
+            </p>
+
+        </div>
+
+        <!-- Stats Cards -->
+
+        <div class="stats">
+
+            <div class="box">
+                <h3>Total Tweets</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="box positive-card">
+                <h3>Positive</h3>
+                <p>{{ positive }}</p>
+            </div>
+
+            <div class="box neutral-card">
+                <h3>Neutral</h3>
+                <p>{{ neutral }}</p>
+            </div>
+
+            <div class="box negative-card">
+                <h3>Negative</h3>
+                <p>{{ negative }}</p>
+            </div>
+
+        </div>
+
+        <!-- Analyzer -->
+
+        <div class="analyzer">
+
+            <h2>Analyze Tweet</h2>
+
+            <form action="/predict" method="POST">
+
+                <textarea
+                    name="tweet"
+                    placeholder="What's happening?"
+                    required></textarea>
+
+                <button type="submit">
+                    Analyze Sentiment
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Result -->
+
+        {% if prediction %}
+
+        <div class="result-card">
+
+            <h2>Prediction Result</h2>
+
+            <p class="tweet-text">
+                "{{ tweet }}"
+            </p>
+
+            <h1>{{ prediction }}</h1>
+
+            <h3>
+                Confidence Score:
+                {{ confidence }}%
+            </h3>
+
+        </div>
+
+        {% endif %}
+
+        <!-- Model Information -->
+
+        <div class="info">
+
+            <h2>Model Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h3>Algorithm</h3>
+                    <p>Logistic Regression</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>Vectorization</h3>
+                    <p>TF-IDF</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>NLP Library</h3>
+                    <p>NLTK</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>Framework</h3>
+                    <p>Scikit-Learn</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Workflow -->
+
+        <div class="workflow">
+
+            <h2>Project Workflow</h2>
+
+            <div class="flow">
+
+                Dataset
+                ➜ Cleaning
+                ➜ TF-IDF
+                ➜ Logistic Regression
+                ➜ Prediction
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
