@@ -149,6 +149,22 @@ textarea:focus{
     border-color:#1D9BF0;
 }
 
+input[type="file"]{
+    width:100%;
+    background:#000;
+    border:1px solid #2F3336;
+    color:#B0B3B8;
+    border-radius:15px;
+    padding:15px;
+    font-size:15px;
+}
+
+.analyzer p{
+    color:#B0B3B8;
+    line-height:1.6;
+    margin-top:15px;
+}
+
 button{
     margin-top:15px;
     background:#1D9BF0;
@@ -189,6 +205,28 @@ button:hover{
 .tweet-text{
     color:#B0B3B8;
     line-height:1.6;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th,
+td{
+    border-bottom:1px solid #2F3336;
+    padding:12px;
+    text-align:left;
+    vertical-align:top;
+}
+
+th{
+    color:#1D9BF0;
+}
+
+td{
+    color:#B0B3B8;
 }
 
 /* Info Section */

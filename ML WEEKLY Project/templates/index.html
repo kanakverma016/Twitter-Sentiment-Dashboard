@@ -92,6 +92,32 @@
 
         </div>
 
+        <div class="analyzer">
+
+            <h2>Analyze Tweet CSV</h2>
+
+            <form action="/predict-batch" method="POST" enctype="multipart/form-data">
+
+                <input
+                    type="file"
+                    name="csv_file"
+                    accept=".csv"
+                    required>
+
+                <button type="submit">
+                    Analyze CSV
+                </button>
+
+            </form>
+
+            <p>
+                Use a tweet text column named clean_text, text, tweet, tweet_text,
+                full_text, content, body, or Tweets. Uploads are limited to 2 MB
+                and 5000 rows.
+            </p>
+
+        </div>
+
         <!-- Result -->
 
         {% if prediction %}
@@ -111,6 +137,45 @@
                 {{ confidence }}%
             </h3>
 
+        </div>
+
+        {% endif %}
+
+        {% if batch_error %}
+
+        <div class="result-card">
+            <h2>CSV Upload Error</h2>
+            <p>{{ batch_error }}</p>
+        </div>
+
+        {% endif %}
+
+        {% if batch_results %}
+
+        <div class="result-card">
+            <h2>CSV Prediction Results</h2>
+            <p>
+                Classified {{ batch_total }} rows using the {{ text_column }} column.
+                Showing the first {{ batch_results|length }} rows.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tweet</th>
+                        <th>Prediction</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in batch_results %}
+                    <tr>
+                        <td>{{ row.tweet }}</td>
+                        <td>{{ row.prediction }}</td>
+                        <td>{{ row.confidence }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
 
         {% endif %}
